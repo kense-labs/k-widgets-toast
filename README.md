@@ -1,6 +1,6 @@
 # k-widgets-toast
 
-K1227 · 临时提示 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1227 · 临时提示 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 临时提示队列与自动消失计时器，限制最大可见数量、按优先级入队并拒绝空提示或非正持续时长。
 
@@ -11,7 +11,7 @@ K1227 · 临时提示 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import widgets_toast;`：
 
 ```sh
-k add kense-labs/k-widgets-toast --version "^0.1.0"
+k add kense-labs/k-widgets-toast --version "^0.1.1"
 k lock
 k audit
 ```
