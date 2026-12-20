@@ -13,5 +13,12 @@ fn main() {
 
     let rep = widgets_toast::show_notice(q, 5, 1000, true);
     assert(rep.ok && rep.toast_id == 3 && q.active == 2 && q.dropped == 2);
+    assert(widgets_toast::toast_diagnostic(0) == "ok");
+    assert(widgets_toast::toast_diagnostic(1) == "invalid_toast_payload");
+    assert(widgets_toast::toast_diagnostic(2) == "toast_queue_full");
+    assert(widgets_toast::toast_diagnostic(99) == "unknown_error");
+    var cov_sp_1 = widgets_toast::ToastQueue { active: 0, max_visible: 2, next_id: 1, dropped: 0 };
+    let cov_r_1 = widgets_toast::show_notice(cov_sp_1, 0, 3000, false);
+    assert(!cov_r_1.ok && cov_r_1.rc == 1);
     print("E2E OK");
 }
