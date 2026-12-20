@@ -1,7 +1,7 @@
 namespace widgets_toast;
 
 import std;
-import .internal.core;
+import .internal.widgets_toast_core;
 
 struct ToastQueue {
     active:      i64 = 0,
