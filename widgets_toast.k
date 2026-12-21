@@ -17,14 +17,14 @@ struct ToastResult {
     active_count: i64  = 0,
 }
 
-fn toast_diagnostic(rc: i64) -> const u8[:] {
+inline fn toast_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_toast_payload"; }
     if rc == 2 { return "toast_queue_full"; }
     return "unknown_error";
 }
 
-fn show_notice(q: ToastQueue&, msg_len: i64, ttl_ms: i64, replace_oldest: bool) -> ToastResult {
+inline fn show_notice(q: ToastQueue&, msg_len: i64, ttl_ms: i64, replace_oldest: bool) -> ToastResult {
     if msg_len <= 0 || ttl_ms <= 0 || q.max_visible <= 0 || q.active < 0 {
         return ToastResult { ok: false, rc: 1, active_count: q.active, .. };
     }
